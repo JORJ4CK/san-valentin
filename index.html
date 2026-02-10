@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dayli ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- FOTOS -->
+<div class="photos">
+    <img src="fotos_flotantes/f1.jpg" class="photo">
+    <img src="fotos_flotantes/f2.jpg" class="photo">
+    <img src="fotos_flotantes/f3.jpg" class="photo">
+    <img src="fotos_flotantes/f4.jpg" class="photo">
+    <img src="fotos_flotantes/f5.jpg" class="photo">
+    <img src="fotos_flotantes/f6.jpg" class="photo">
+    <img src="fotos_flotantes/f7.jpg" class="photo">
+    <img src="fotos_flotantes/f8.jpg" class="photo">
+    <img src="fotos_flotantes/f9.jpg" class="photo">
+    <img src="fotos_flotantes/f10.jpg" class="photo">
+    <img src="fotos_flotantes/f11.jpg" class="photo">
+</div>
+
+<!-- TARJETA -->
+<div class="card">
+    <h1>Dayli 💖</h1>
+
+    <!-- CUADRO COMPLETO -->
+    <div class="bloque-texto">
+        <h2>¿Quieres ser mi San Valentín?</h2>
+
+        <p>
+            Permíteme volver a ser el afortunado que pasará otro año más
+            San Valentín contigo ❤️
+        </p>
+
+        <!-- OVERLAY -->
+        <div class="overlay" id="overlay">
+            El cielo nocturno me mirará con celos al ver que le robé una estrella ❤️
+        </div>
+    </div>
+
+    <button onclick="mostrarMensaje()">Sí 💕</button>
+</div>
+
+<div class="hearts"></div>
+
+<script>
+function mostrarMensaje() {
+    const overlay = document.getElementById("overlay");
+    overlay.style.opacity = "1";
+    overlay.style.transform = "scale(1)";
+
+    for (let i = 0; i < 25; i++) {
+        setTimeout(crearCorazon, i * 120);
+    }
+}
+
+function crearCorazon() {
+    const c = document.createElement("div");
+    c.className = "heart";
+    c.innerHTML = "❤️";
+
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = Math.random() * 18 + 14 + "px";
+
+    document.querySelector(".hearts").appendChild(c);
+    setTimeout(() => c.remove(), 6000);
+}
+</script>
+
+<script>
+const photos = document.querySelectorAll(".photo");
+const speeds = [];
+const w = 120, h = 150;
+
+photos.forEach(photo => {
+    let x = Math.random() * (window.innerWidth - w);
+    let y = Math.random() * (window.innerHeight - h);
+    let vx = (Math.random() * 2 + 0.5) * (Math.random() < 0.5 ? -1 : 1);
+    let vy = (Math.random() * 2 + 0.5) * (Math.random() < 0.5 ? -1 : 1);
+    speeds.push({ el: photo, x, y, vx, vy });
+});
+
+function animate() {
+    speeds.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x <= 0 || p.x + w >= window.innerWidth) p.vx *= -1;
+        if (p.y <= 0 || p.y + h >= window.innerHeight) p.vy *= -1;
+
+        p.el.style.left = p.x + "px";
+        p.el.style.top = p.y + "px";
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
